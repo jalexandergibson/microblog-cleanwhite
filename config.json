@@ -1,0 +1,10 @@
+{
+  "params": {
+    "header_image": "",
+    "slogan": "",
+    "sidebar_about_description": "",
+    "sidebar_avatar": "",
+    "include_conversation": true,
+    "enable_sidebar": true
+  }
+}

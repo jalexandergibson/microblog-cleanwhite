@@ -1,0 +1,29 @@
+{{ define "main" }}
+<div class="content-grid{{ if .Site.Params.enable_sidebar }} with-sidebar{{ end }}">
+  <div class="main-column">
+    {{ range .Pages.ByDate.Reverse }}
+      <article class="post-preview h-entry">
+        {{ if .Title }}
+          <a class="post-link u-url" href="{{ .Permalink }}">
+            <h2 class="post-title p-name">{{ .Title }}</h2>
+          </a>
+          <div class="post-content-preview e-content">{{ .Summary }}</div>
+        {{ else }}
+          <div class="post-content-preview micro-post e-content">{{ .Content }}</div>
+        {{ end }}
+        <p class="post-meta">
+          <a href="{{ .Permalink }}" class="u-url">
+            <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+              {{ .Date.Format "January 2, 2006" }}
+            </time>
+          </a>
+        </p>
+      </article>
+      <hr class="post-divider" />
+    {{ end }}
+  </div>
+  {{ if .Site.Params.enable_sidebar }}
+    {{ partial "sidebar.html" . }}
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,33 @@
+{{- $bg := .Params.image | default .Site.Params.header_image -}}
+<header class="intro-header{{ if $bg }} has-image{{ end }}"{{ if $bg }} style="background-image: url('{{ $bg }}');"{{ end }}>
+  <div class="header-overlay">
+    <div class="container">
+      <div class="site-heading">
+        {{ if .IsHome }}
+          <h1>{{ .Site.Title }}</h1>
+          {{ with .Site.Params.slogan }}
+            <span class="subheading">{{ . }}</span>
+          {{ else }}
+            {{ with .Site.Params.description }}
+              <span class="subheading">{{ . }}</span>
+            {{ end }}
+          {{ end }}
+        {{ else if .Title }}
+          <h1 class="p-name">{{ .Title }}</h1>
+          {{ with .Params.subtitle }}
+            <span class="subheading">{{ . }}</span>
+          {{ end }}
+          {{ if eq .Type "post" }}
+            <div class="post-header-meta">
+              <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+                {{ .Date.Format "January 2, 2006" }}
+              </time>
+            </div>
+          {{ end }}
+        {{ else }}
+          <h1>{{ .Site.Title }}</h1>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</header>

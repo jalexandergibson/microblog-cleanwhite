@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="container">
+    <p class="copyright">
+      &copy; {{ now.Year }} {{ .Site.Title }}
+      {{ with .Site.Params.author.username }}
+        &middot; <a href="https://micro.blog/{{ . }}">@{{ . }}</a>
+      {{ end }}
+      &middot; <a href="{{ "feed.xml" | absURL }}">RSS</a>
+    </p>
+  </div>
+</footer>
+{{ range .Site.Params.plugins_js }}
+<script src="{{ . }}"></script>
+{{ end }}

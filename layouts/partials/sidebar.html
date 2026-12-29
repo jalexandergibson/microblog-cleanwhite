@@ -1,0 +1,32 @@
+<aside class="sidebar">
+  <section class="sidebar-widget">
+    <h5>ABOUT</h5>
+    <div class="sidebar-about">
+      {{- $avatar := .Site.Params.sidebar_avatar -}}
+      {{- if and (not $avatar) .Site.Params.author .Site.Params.author.avatar -}}
+        {{- $avatar = .Site.Params.author.avatar -}}
+      {{- end -}}
+      {{ with $avatar }}
+        <img class="sidebar-avatar" src="{{ . }}" alt="{{ $.Site.Title }}" />
+      {{ end }}
+      {{ with .Site.Params.sidebar_about_description }}
+        <p>{{ . }}</p>
+      {{ else }}
+        {{ with .Site.Params.description }}
+          <p>{{ . }}</p>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+
+  {{ with .Site.Taxonomies.categories }}
+  <section class="sidebar-widget">
+    <h5>CATEGORIES</h5>
+    <div class="tag-cloud">
+      {{ range $name, $taxonomy := . }}
+        <a class="tag-pill" href="{{ "/categories/" | relURL }}{{ $name | urlize }}/">{{ $name }}</a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+</aside>

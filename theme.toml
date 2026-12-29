@@ -1,0 +1,4 @@
+name = "CleanWhite for Micro.blog"
+license = "Apache-2.0"
+description = "Micro.blog port of zhaohuabing/hugo-theme-cleanwhite compatible with Hugo 0.158."
+min_version = "0.91.0"

@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="content-grid">
+  <div class="main-column archive-list">
+    <h2>Archive</h2>
+    {{ $list := (where .Site.Pages "Type" "post").ByDate.Reverse }}
+    {{ range $list.GroupByDate "2006" }}
+      <section class="archive-year">
+        <h3>{{ .Key }}</h3>
+        <ul>
+          {{ range .Pages }}
+            <li>
+              <a href="{{ .Permalink }}">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+                —
+                {{ if .Title }}{{ .Title }}{{ else }}{{ .Summary | plainify | truncate 90 }}{{ end }}
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

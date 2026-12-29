@@ -1,0 +1,44 @@
+{{ define "main" }}
+<div class="content-grid{{ if .Site.Params.enable_sidebar }} with-sidebar{{ end }}">
+  <article class="main-column post-single h-entry">
+    {{ if not .Title }}
+      <div class="post-meta-top">
+        <a href="{{ .Permalink }}" class="u-url">
+          <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+            {{ .Date.Format "January 2, 2006 · 3:04 PM" }}
+          </time>
+        </a>
+      </div>
+    {{ end }}
+
+    <div class="post-content e-content">
+      {{ .Content }}
+    </div>
+
+    <div class="post-footer-meta">
+      <a href="{{ .Permalink }}" class="u-url">
+        <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+          Published {{ .Date.Format "January 2, 2006" }}
+        </time>
+      </a>
+      {{ with .Params.categories }}
+        <div class="post-tags">
+          {{ range . }}
+            <a class="tag-pill" href="{{ "/categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a>
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
+
+    {{ if .Site.Params.include_conversation }}
+      <section class="microblog-conversation">
+        <script type="text/javascript" src="https://micro.blog/conversation.js?url={{ .Permalink }}"></script>
+      </section>
+    {{ end }}
+  </article>
+
+  {{ if .Site.Params.enable_sidebar }}
+    {{ partial "sidebar.html" . }}
+  {{ end }}
+</div>
+{{ end }}

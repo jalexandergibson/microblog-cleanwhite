@@ -1,0 +1,64 @@
+{{ define "main" }}
+<div class="content-grid{{ if .Site.Params.enable_sidebar }} with-sidebar{{ end }}">
+  <div class="main-column h-feed">
+    {{ $posts := where .Site.Pages "Type" "post" }}
+    {{ $paginator := .Paginate ($posts.ByDate.Reverse) }}
+    {{ range $paginator.Pages }}
+      <article class="post-preview h-entry">
+        {{ if .Title }}
+          <a class="post-link u-url" href="{{ .Permalink }}">
+            <h2 class="post-title p-name">{{ .Title }}</h2>
+            {{ with .Params.subtitle }}
+              <h3 class="post-subtitle">{{ . }}</h3>
+            {{ end }}
+          </a>
+          <div class="post-content-preview e-content">
+            {{ with .Description }}
+              <p>{{ . }}</p>
+            {{ else }}
+              {{ .Summary }}
+            {{ end }}
+            {{ if .Truncated }}
+              <p class="read-more"><a href="{{ .Permalink }}">Read more &rarr;</a></p>
+            {{ end }}
+          </div>
+        {{ else }}
+          <div class="post-content-preview micro-post e-content">
+            {{ .Content }}
+          </div>
+        {{ end }}
+
+        <p class="post-meta">
+          <a href="{{ .Permalink }}" class="u-url">
+            <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+              {{ .Date.Format "January 2, 2006 · 3:04 PM" }}
+            </time>
+          </a>
+          {{ with .Params.categories }}
+            <span class="meta-sep">&middot;</span>
+            {{ range $i, $cat := . }}{{ if $i }}, {{ end }}<a href="{{ "/categories/" | relURL }}{{ $cat | urlize }}/">{{ $cat }}</a>{{ end }}
+          {{ end }}
+        </p>
+      </article>
+      <hr class="post-divider" />
+    {{ end }}
+
+    {{ if or $paginator.HasPrev $paginator.HasNext }}
+      <nav class="pager" aria-label="Pagination">
+        {{ if $paginator.HasPrev }}
+          <a class="pager-btn prev" href="{{ $paginator.Prev.URL }}">&larr; Newer Posts</a>
+        {{ else }}
+          <span></span>
+        {{ end }}
+        {{ if $paginator.HasNext }}
+          <a class="pager-btn next" href="{{ $paginator.Next.URL }}">Older Posts &rarr;</a>
+        {{ end }}
+      </nav>
+    {{ end }}
+  </div>
+
+  {{ if .Site.Params.enable_sidebar }}
+    {{ partial "sidebar.html" . }}
+  {{ end }}
+</div>
+{{ end }}

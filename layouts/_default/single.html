@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="content-grid{{ if .Site.Params.enable_sidebar }} with-sidebar{{ end }}">
+  <article class="main-column page-single">
+    <div class="post-content">
+      {{ .Content }}
+    </div>
+  </article>
+  {{ if .Site.Params.enable_sidebar }}
+    {{ partial "sidebar.html" . }}
+  {{ end }}
+</div>
+{{ end }}

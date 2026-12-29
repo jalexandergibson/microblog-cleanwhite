@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="content-grid">
+  <div class="main-column photos-page">
+    <h2>Photos</h2>
+    <div class="photos-grid">
+      {{ $list := where .Site.Pages ".Params.images" "!=" nil }}
+      {{ range $list.ByDate.Reverse }}
+        {{ range .Params.images }}
+          <a href="{{ $.Permalink }}" class="photo-item">
+            <img src="{{ . }}" loading="lazy" alt="" />
+          </a>
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "title": "CleanWhite",
+  "description": "A Micro.blog-compatible port of CleanWhite (inspired by zhaohuabing/hugo-theme-cleanwhite), updated for Hugo 0.158 and Micro.blog's plug-in architecture.",
+  "fields": [
+    {
+      "field": "params.header_image",
+      "label": "Header Background Image URL",
+      "type": "string",
+      "placeholder": "https://example.com/header.jpg"
+    },
+    {
+      "field": "params.slogan",
+      "label": "Header Slogan / Subtitle",
+      "type": "string",
+      "placeholder": "Thoughts, stories and ideas."
+    },
+    {
+      "field": "params.sidebar_about_description",
+      "label": "Sidebar Short Bio",
+      "type": "string",
+      "placeholder": "A short bio displayed in the sidebar."
+    },
+    {
+      "field": "params.sidebar_avatar",
+      "label": "Sidebar Avatar URL",
+      "type": "string",
+      "placeholder": "Leave blank to use your Micro.blog avatar."
+    },
+    {
+      "field": "params.include_conversation",
+      "label": "Show Micro.blog Replies / Conversation",
+      "type": "boolean"
+    },
+    {
+      "field": "params.enable_sidebar",
+      "label": "Enable Right Sidebar",
+      "type": "boolean"
+    }
+  ]
+}
